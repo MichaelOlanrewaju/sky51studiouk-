@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky51 Studio — Maternity & Family Photographer Manchester</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --plum:      #2D1B4E;
+  --deep:      #1A0F2E;
+  --violet:    #6B3FA0;
+  --lilac:     #9B72CF;
+  --lavender:  #C8B0E8;
+  --fog:       #F4EEFF;
+  --white:     #FDFBFF;
+  --gold:      #D4AF6A;
+  --gold-soft: #EDD9A3;
+  --font-disp: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  overflow-y: scroll; /* always show scrollbar — prevents layout shift */
+  width: 100%;
+}
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--plum);
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+/* ── NAVBAR ── */
+.navbar { background: rgba(253,251,255,0.95) !important; backdrop-filter: blur(16px); border-bottom: 1px solid rgba(107,63,160,0.12); padding: 1rem 0; left: 0; right: 0; width: 100%; }
+.navbar-brand { font-family: var(--font-disp); font-size: 1.5rem; font-weight: 400; color: var(--plum) !important; letter-spacing: 0.04em; }
+.navbar-brand span { font-style: italic; color: var(--violet); }
+.navbar-nav .nav-link { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--plum) !important; transition: color 0.3s; padding: 0.5rem 1rem; }
+.navbar-nav .nav-link:hover { color: var(--violet) !important; }
+.navbar-toggler { border-color: rgba(107,63,160,0.3); }
+.navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(107,63,160,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+.btn-nav-cta { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white) !important; background: var(--violet); padding: 0.65rem 1.8rem; border-radius: 0; transition: background 0.3s; text-decoration: none; }
+.btn-nav-cta:hover { background: var(--plum); color: var(--white) !important; }
+
+/* ── HERO ── */
+.hero-section { background: var(--deep); padding-top: 76px; min-height: 100vh; overflow: hidden; }
+.row { --bs-gutter-x: 1.5rem; margin-right: 0; margin-left: 0; }
+section, div.stats-section, footer { overflow-x: hidden; }
+.hero-image-wrap { position: relative; min-height: 50vh; overflow: hidden; }
+@media (min-width: 992px) { .hero-image-wrap { min-height: 100vh; } }
+.hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.78; position: absolute; inset: 0; }
+.hero-image-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(45,27,78,0.55) 0%, transparent 65%); }
+.hero-badge { position: absolute; top: 2rem; left: 2rem; z-index: 2; background: rgba(107,63,160,0.85); border: 1px solid rgba(200,176,232,0.3); padding: 0.45rem 1rem; font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--lavender); backdrop-filter: blur(8px); }
+.hero-content { display: flex; flex-direction: column; justify-content: center; padding: 4rem 2rem 4rem 3rem; min-height: 50vh; }
+@media (min-width: 992px) { .hero-content { min-height: calc(100vh - 76px); padding: 5rem 4rem; border-left: 1px solid rgba(200,176,232,0.2); } }
+.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+.hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+.hero-title { font-family: var(--font-disp); font-size: clamp(2.4rem, 5vw, 5rem); font-weight: 400; line-height: 1.05; color: var(--white); }
+.hero-title em { display: block; font-style: italic; color: var(--lavender); }
+.hero-tagline { font-size: 0.9rem; font-weight: 300; line-height: 1.9; color: rgba(200,176,232,0.7); max-width: 360px; margin: 1.5rem 0 2.5rem; }
+.btn-gold { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--deep) !important; background: var(--gold); padding: 0.9rem 2rem; border-radius: 0; border: none; transition: background 0.3s; text-decoration: none; display: inline-block; }
+.btn-gold:hover { background: var(--gold-soft); }
+.btn-ghost { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lavender) !important; text-decoration: none; border-bottom: 1px solid rgba(200,176,232,0.4); padding-bottom: 2px; transition: color 0.3s; }
+.btn-ghost:hover { color: var(--white) !important; border-color: var(--white); }
+
+/* ── STATS ── */
+.stats-section { background: var(--plum); }
+.stat-item { padding: 1.8rem 1rem; border-right: 1px solid rgba(200,176,232,0.15); text-align: center; }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: var(--font-disp); font-size: 2rem; font-weight: 400; color: var(--gold); font-style: italic; display: block; }
+.stat-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(200,176,232,0.6); }
+@media (max-width: 767px) { .stat-item { border-right: none; border-bottom: 1px solid rgba(200,176,232,0.12); } .stat-item:last-child { border-bottom: none; } }
+
+/* ── SHARED ── */
+.eyebrow { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+.eyebrow::before { content: ''; display: block; width: 22px; height: 1px; background: var(--gold); }
+.sec-title { font-family: var(--font-disp); font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 400; line-height: 1.1; color: var(--plum); }
+.sec-title em { font-style: italic; color: var(--violet); }
+.sec-title.light { color: var(--white); }
+.sec-title.light em { color: var(--lavender); }
+.view-all { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--violet); text-decoration: none; border-bottom: 1px solid rgba(107,63,160,0.3); padding-bottom: 2px; }
+
+/* ── SERVICES ── */
+.services-section { background: var(--fog); padding: 6rem 0; }
+.svc-card { background: var(--white); padding: 2.5rem 2rem; cursor: default; transition: background 0.4s, transform 0.3s; position: relative; overflow: hidden; height: 100%; }
+.svc-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--violet); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.svc-card:hover { background: var(--plum); transform: translateY(-4px); }
+.svc-card:hover::before { transform: scaleX(1); }
+.svc-card:hover .svc-n, .svc-card:hover .svc-name, .svc-card:hover .svc-desc { color: var(--white); }
+.svc-card:hover .svc-n { color: rgba(200,176,232,0.1); }
+.svc-card:hover .svc-price { color: var(--gold); }
+.svc-card:hover .svc-line { background: var(--violet); }
+.svc-n { font-family: var(--font-disp); font-size: 3.5rem; font-weight: 400; color: rgba(107,63,160,0.1); line-height: 1; margin-bottom: 1rem; transition: color 0.4s; }
+.svc-name { font-family: var(--font-disp); font-size: 1.35rem; font-weight: 500; color: var(--plum); transition: color 0.4s; margin-bottom: 0.75rem; }
+.svc-line { width: 26px; height: 2px; background: var(--lavender); margin-bottom: 0.9rem; transition: background 0.4s; }
+.svc-desc { font-size: 0.82rem; font-weight: 300; line-height: 1.85; color: #6B5588; transition: color 0.4s; margin-bottom: 1.2rem; }
+.svc-price { font-family: var(--font-disp); font-size: 1rem; font-style: italic; color: var(--violet); transition: color 0.4s; }
+
+/* ── STUDIO RENTAL ── */
+.rental-section { background: var(--deep); padding: 6rem 0; }
+.rental-desc { font-size: 0.9rem; font-weight: 300; line-height: 1.9; color: rgba(200,176,232,0.7); margin: 1.5rem 0; }
+.rate-box { background: rgba(107,63,160,0.25); border: 1px solid rgba(200,176,232,0.15); padding: 1.5rem 1rem; text-align: center; }
+.rate-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lavender); margin-bottom: 0.5rem; display: block; }
+.rate-price { font-family: var(--font-disp); font-size: 1.9rem; font-weight: 400; color: var(--gold); font-style: italic; display: block; }
+.rate-sub { font-size: 0.68rem; color: rgba(200,176,232,0.5); margin-top: 0.2rem; display: block; }
+.feat-row { display: flex; align-items: center; gap: 0.85rem; font-size: 0.82rem; font-weight: 300; color: rgba(200,176,232,0.75); padding: 0.5rem 0; border-bottom: 1px solid rgba(200,176,232,0.08); }
+.feat-row:last-child { border-bottom: none; }
+.feat-row::before { content: '✦'; color: var(--gold); font-size: 0.5rem; flex-shrink: 0; }
+.r-img { position: relative; overflow: hidden; margin-bottom: 4px; }
+.r-img img { width: 100%; display: block; object-fit: cover; filter: brightness(0.88) saturate(0.8); transition: transform 0.6s, filter 0.6s; }
+.r-img:hover img { transform: scale(1.04); filter: brightness(1) saturate(1); }
+.r-img.tall img { height: 320px; }
+.r-img.med img { height: 200px; }
+.img-tag { position: absolute; bottom: 0.75rem; left: 0.75rem; background: rgba(26,15,46,0.88); border: 1px solid rgba(200,176,232,0.25); padding: 0.3rem 0.75rem; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lavender); }
+
+/* ── GALLERY ── */
+.gallery-section { background: var(--fog); padding: 6rem 0; }
+.gal-item { overflow: hidden; position: relative; margin-bottom: 4px; }
+.gal-item img { width: 100%; display: block; object-fit: cover; height: 240px; filter: brightness(0.9) saturate(0.85); transition: transform 0.6s, filter 0.6s; }
+.gal-item.tall img { height: 484px; }
+.gal-item:hover img { transform: scale(1.05); filter: brightness(1) saturate(1.1); }
+.gal-overlay { position: absolute; inset: 0; background: rgba(45,27,78,0); transition: background 0.4s; display: flex; align-items: center; justify-content: center; }
+.gal-item:hover .gal-overlay { background: rgba(45,27,78,0.38); }
+.gal-label { font-family: var(--font-disp); font-size: 0.95rem; font-style: italic; color: white; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s; }
+.gal-item:hover .gal-label { opacity: 1; transform: translateY(0); }
+
+/* ── WHY US ── */
+.why-section { background: var(--plum); padding: 6rem 0; }
+.why-text { font-size: 0.9rem; font-weight: 300; line-height: 1.9; color: rgba(200,176,232,0.7); margin-bottom: 2rem; }
+.pillar { display: flex; gap: 1.25rem; padding: 1.4rem 1.6rem; background: rgba(200,176,232,0.06); border-left: 3px solid var(--violet); margin-bottom: 2px; transition: background 0.3s, border-color 0.3s; }
+.pillar:hover { background: rgba(200,176,232,0.12); border-color: var(--gold); }
+.pillar-icon { width: 40px; height: 40px; background: rgba(107,63,160,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pillar-icon svg { width: 17px; height: 17px; stroke: var(--lavender); fill: none; stroke-width: 1.5; }
+.pillar-title { font-family: var(--font-disp); font-size: 1rem; color: var(--white); margin-bottom: 0.25rem; }
+.pillar-desc { font-size: 0.8rem; font-weight: 300; color: rgba(200,176,232,0.6); line-height: 1.7; margin: 0; }
+
+/* ── TESTIMONIALS ── */
+.testi-section { background: var(--fog); padding: 6rem 0; }
+.testi-card { background: var(--white); padding: 2rem 1.75rem; border-top: 3px solid var(--violet); height: 100%; }
+.testi-stars { color: var(--gold); letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 1rem; }
+.testi-text { font-family: var(--font-disp); font-size: 1rem; font-style: italic; color: var(--plum); line-height: 1.8; margin-bottom: 1.2rem; }
+.testi-author { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lavender); }
+
+/* ── CONTACT ── */
+.contact-section { background: var(--deep); padding: 6rem 0; }
+.c-row-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+.c-icon { width: 38px; height: 38px; border: 1px solid rgba(200,176,232,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.c-icon svg { width: 15px; height: 15px; stroke: var(--lavender); fill: none; stroke-width: 1.5; }
+.c-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+.c-val { font-size: 0.84rem; font-weight: 300; color: rgba(247,241,255,0.75); margin: 0; }
+.form-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+.form-control, .form-select { background: rgba(200,176,232,0.07) !important; border: 1px solid rgba(200,176,232,0.2) !important; border-radius: 0 !important; color: var(--white) !important; font-family: var(--font-body); font-size: 0.84rem; font-weight: 300; padding: 0.85rem 1rem; }
+.form-control::placeholder { color: rgba(200,176,232,0.3) !important; }
+.form-control:focus, .form-select:focus { border-color: var(--lavender) !important; box-shadow: none !important; background: rgba(200,176,232,0.1) !important; }
+.form-select option { background: var(--deep); color: var(--white); }
+.btn-submit { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--deep); background: var(--gold); border: none; border-radius: 0; padding: 1rem 2.2rem; font-family: var(--font-body); transition: background 0.3s; }
+.btn-submit:hover { background: var(--gold-soft); }
+.btn-wa { background: #25D366; color: #fff; }
+.btn-wa:hover { background: #1ebe5b; }
+
+/* ── FOOTER ── */
+footer { background: var(--deep); border-top: 1px solid rgba(200,176,232,0.1); padding: 4rem 0 2rem; }
+.footer-brand-text { font-size: 0.82rem; font-weight: 300; line-height: 1.85; color: rgba(200,176,232,0.45); }
+.footer-heading { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a { font-size: 0.82rem; font-weight: 300; color: rgba(200,176,232,0.45); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--lavender); }
+.footer-bottom p { font-size: 0.7rem; font-weight: 300; color: rgba(200,176,232,0.25); margin: 0; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.hero-eyebrow { animation: fadeUp 0.7s ease 0.3s both; }
+.hero-title    { animation: fadeUp 0.7s ease 0.5s both; }
+.hero-tagline  { animation: fadeUp 0.7s ease 0.65s both; }
+.hero-btns     { animation: fadeUp 0.7s ease 0.8s both; }
+
+/* GAS viewport fix */
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Sky<span>51</span> Studio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#studio">Studio Hire</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <a href="#contact" class="btn-nav-cta">Book Now</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="row g-0 h-100">
+    <div class="col-lg-6 hero-image-wrap" style="min-height:55vw;">
+      <img src="image/hero.webp" alt="Sky51 Studio Photography">
+      <div class="hero-badge">Manchester · Unit 3, Stretford</div>
+    </div>
+    <div class="col-lg-6 hero-content">
+      <p class="hero-eyebrow">Maternity & Family Photographer</p>
+      <h1 class="hero-title">Where Light<br>Meets <em>Emotion</em></h1>
+      <p class="hero-tagline">Sky51 Studio is Manchester's dedicated creative space for maternity, family & portrait photography — and a fully equipped studio available for hire.</p>
+      <div class="hero-btns d-flex flex-wrap gap-3 align-items-center">
+        <a href="#contact" class="btn-gold">Book a Session</a>
+        <a href="#studio" class="btn-ghost">Hire the Studio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="row g-0">
+    <div class="col-6 col-md stat-item"><span class="stat-num">500+</span><span class="stat-label">Sessions Delivered</span></div>
+    <div class="col-6 col-md stat-item"><span class="stat-num">5★</span><span class="stat-label">Google Rating</span></div>
+    <div class="col-6 col-md stat-item"><span class="stat-num">7</span><span class="stat-label">Days a Week</span></div>
+    <div class="col-6 col-md stat-item"><span class="stat-num">3</span><span class="stat-label">Studio Backdrops</span></div>
+    <div class="col-12 col-md stat-item"><span class="stat-num">£35</span><span class="stat-label">Hire from / hr</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
+      <div>
+        <p class="eyebrow">What We Offer</p>
+        <h2 class="sec-title">Photography <em>Services</em></h2>
+      </div>
+      <a href="#contact" class="view-all">Enquire Now →</a>
+    </div>
+    <div class="row g-1">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <p class="svc-n">01</p>
+          <h3 class="svc-name">Maternity Sessions</h3>
+          <div class="svc-line"></div>
+          <p class="svc-desc">Celebrate pregnancy with a beautifully crafted maternity shoot. Soft studio lighting, flowing gowns, and gentle direction that honours this sacred season.</p>
+          <p class="svc-price">From £150</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <p class="svc-n">02</p>
+          <h3 class="svc-name">Family Portraits</h3>
+          <div class="svc-line"></div>
+          <p class="svc-desc">Real moments, genuine laughter, authentic connection. We document the stories that make your family uniquely yours — unposed and full of life.</p>
+          <p class="svc-price">From £120</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <p class="svc-n">03</p>
+          <h3 class="svc-name">Newborn Sessions</h3>
+          <div class="svc-line"></div>
+          <p class="svc-desc">Those first fleeting days, forever preserved. Gentle, safe, and unhurried newborn photography in a warm temperature-controlled studio.</p>
+          <p class="svc-price">From £180</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <p class="svc-n">04</p>
+          <h3 class="svc-name">Baby Milestones</h3>
+          <div class="svc-line"></div>
+          <p class="svc-desc">Sitter sessions, cake smash, first birthday — every milestone documented with playful energy and artful precision in the studio.</p>
+          <p class="svc-price">From £100</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <p class="svc-n">05</p>
+          <h3 class="svc-name">Portrait Sessions</h3>
+          <div class="svc-line"></div>
+          <p class="svc-desc">Personal branding, professional headshots, or creative portraits — tailored to present you with confidence and style.</p>
+          <p class="svc-price">From £90</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <p class="svc-n">06</p>
+          <h3 class="svc-name">Bump to Baby</h3>
+          <div class="svc-line"></div>
+          <p class="svc-desc">The complete journey: maternity, newborn & 3-month milestone — your story told from the very beginning with a cohesive gallery.</p>
+          <p class="svc-price">From £350</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO RENTAL -->
+<section class="rental-section" id="studio">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Content -->
+      <div class="col-lg-6">
+        <div class="sticky-lg-top" style="top:90px;">
+          <p class="eyebrow">Studio Hire Manchester</p>
+          <h2 class="sec-title light">Rent the <em>Studio</em></h2>
+          <p class="rental-desc">Sky51 Studio is open to independent photographers, videographers, content creators and brands. A professional, fully-kitted creative space in Stretford — ready for your vision the moment you walk in.</p>
+
+          <div class="row g-1 mb-4">
+            <div class="col-4"><div class="rate-box"><span class="rate-label">Hourly</span><span class="rate-price">£35</span><span class="rate-sub">per hour</span></div></div>
+            <div class="col-4"><div class="rate-box"><span class="rate-label">Half Day</span><span class="rate-price">£120</span><span class="rate-sub">up to 4 hrs</span></div></div>
+            <div class="col-4"><div class="rate-box"><span class="rate-label">Full Day</span><span class="rate-price">£200</span><span class="rate-sub">up to 8 hrs</span></div></div>
+          </div>
+
+          <div class="mb-4">
+            <div class="feat-row">Professional strobe & continuous lighting rigs</div>
+            <div class="feat-row">Multiple seamless paper backdrops — white, grey, black</div>
+            <div class="feat-row">Wide selection of props, furniture & accessories</div>
+            <div class="feat-row">Private changing room & client waiting area</div>
+            <div class="feat-row">Temperature-controlled & clean environment</div>
+            <div class="feat-row">High-speed Wi-Fi throughout</div>
+            <div class="feat-row">On-site parking available</div>
+            <div class="feat-row">Tethering station available on request</div>
+            <div class="feat-row">Ideal for maternity, newborn, product & fashion shoots</div>
+          </div>
+          <a href="#contact" class="btn-gold">Check Availability</a>
+        </div>
+      </div>
+
+      <!-- Images -->
+      <div class="col-lg-6">
+        <div class="r-img tall mb-1">
+          <img src="image/studio-floor.webp" alt="Studio main floor">
+          <span class="img-tag">Main Studio Floor</span>
+        </div>
+        <div class="row g-1 mb-1">
+          <div class="col-6">
+            <div class="r-img med">
+              <img src="image/lighting.webp" alt="Lighting">
+              <span class="img-tag">Lighting</span>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="r-img med">
+              <img src="image/backdrops.webp" alt="Backdrops">
+              <span class="img-tag">Backdrops</span>
+            </div>
+          </div>
+        </div>
+        <div class="r-img med">
+          <img src="image/props.webp" alt="Props">
+          <span class="img-tag">Props & Accessories</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+      <div>
+        <p class="eyebrow">Our Work</p>
+        <h2 class="sec-title">The <em>Gallery</em></h2>
+      </div>
+      <a href="#contact" class="view-all">Book Your Session →</a>
+    </div>
+    <div class="row g-1">
+      <div class="col-12 col-md-7">
+        <div class="gal-item tall">
+          <img src="image/maternity.webp" alt="Maternity">
+          <div class="gal-overlay"><span class="gal-label">Maternity</span></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-5">
+        <div class="row g-1">
+          <div class="col-6 col-md-12">
+            <div class="gal-item">
+              <img src="image/family-1.webp" alt="Family">
+              <div class="gal-overlay"><span class="gal-label">Family</span></div>
+            </div>
+          </div>
+          <div class="col-6 col-md-12">
+            <div class="gal-item">
+              <img src="image/studio.webp" alt="Studio">
+              <div class="gal-overlay"><span class="gal-label">Studio</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="gal-item">
+          <img src="image/portraits.webp" alt="Portraits">
+          <div class="gal-overlay"><span class="gal-label">Portraits</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="gal-item">
+          <img src="image/newborn.webp" alt="Newborn">
+          <div class="gal-overlay"><span class="gal-label">Newborn</span></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="gal-item">
+          <img src="image/family-2.webp" alt="Family">
+          <div class="gal-overlay"><span class="gal-label">Family</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="container">
+    <p class="eyebrow">The Sky51 Difference</p>
+    <h2 class="sec-title light mb-5">Why Clients <em>Choose Us</em></h2>
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="why-text">We believe every photograph should feel like a memory you can hold — honest, warm, and full of life. Sky51 Studio was built to be Manchester's dedicated creative home, where clients and visiting photographers alike can do their very best work.</p>
+        <a href="#contact" class="btn-gold">Meet the Studio</a>
+      </div>
+      <div class="col-lg-7">
+        <form id="enquiryForm" novalidate>
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label">First Name</label>
+            <input type="text" name="first_name" class="form-control" placeholder="Sarah" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Last Name</label>
+            <input type="text" name="last_name" class="form-control" placeholder="Johnson">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-control" placeholder="hello@email.com" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" name="phone" class="form-control" placeholder="+44 7700 000000">
+          </div>
+          <div class="col-12">
+            <label class="form-label">I'm Interested In</label>
+            <select name="service" class="form-select">
+              <option value="">Select a service…</option>
+              <option>Maternity Session</option>
+              <option>Family Portraits</option>
+              <option>Newborn Session</option>
+              <option>Baby Milestones</option>
+              <option>Portrait Session</option>
+              <option>Bump to Baby Package</option>
+              <option>Studio Hire — Hourly (£35/hr)</option>
+              <option>Studio Hire — Half Day (£120)</option>
+              <option>Studio Hire — Full Day (£200)</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Message / Preferred Dates</label>
+            <textarea name="message" class="form-control" rows="4" placeholder="Tell us about your shoot or when you'd like to hire the studio…"></textarea>
+          </div>
+          <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+            <button type="submit" class="btn-submit" id="sendBtn">Send Enquiry →</button>
+            <button type="button" class="btn-submit btn-wa" id="waBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="margin-right:6px;vertical-align:-2px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp Us</button>
+            <span id="formStatus" style="font-size:0.8rem;letter-spacing:0.05em;"></span>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4 pb-4 border-bottom" style="border-color: rgba(200,176,232,0.1) !important;">
+      <div class="col-12 col-md-5">
+        <a href="#" class="logo d-inline-block mb-3">Sky<span>51</span> Studio</a>
+        <p class="footer-brand-text">Manchester's dedicated studio for maternity, family & portrait photography — and a fully equipped creative space available to hire by photographers and creatives.</p>
+      </div>
+      <div class="col-6 col-md-3 offset-md-1">
+        <p class="footer-heading">Services</p>
+        <ul class="footer-links">
+          <li><a href="#services">Maternity</a></li>
+          <li><a href="#services">Family Portraits</a></li>
+          <li><a href="#services">Newborn</a></li>
+          <li><a href="#services">Baby Milestones</a></li>
+          <li><a href="#services">Portraits</a></li>
+          <li><a href="#studio">Studio Hire</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="footer-heading">Contact</p>
+        <ul class="footer-links">
+          <li><a href="#contact">Book a Session</a></li>
+          <li><a href="#contact">Hire the Studio</a></li>
+          <li><a href="tel:+447874146998">+44 7874 146998</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 footer-bottom">
+      <p>© 2025 Sky51 Studio · Unit 3, 281–285 Talbot Rd, Stretford, Manchester M32 0YA</p>
+      <p>Maternity & Family Photographer · Manchester</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Force viewport for Google Apps Script
+  (function() {
+    var m = document.querySelector('meta[name="viewport"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'viewport'; document.head.appendChild(m); }
+    m.content = 'width=device-width, initial-scale=1.0';
+  })();
+</script>
+<script>
+(function () {
+  var EMAIL_ENDPOINT = "https://formsubmit.co/ajax/sky51studio@gmail.com";
+  var WHATSAPP_NUMBER = "447476240265"; // international format, no + or spaces
+
+  var form = document.getElementById("enquiryForm");
+  var statusEl = document.getElementById("formStatus");
+  var sendBtn = document.getElementById("sendBtn");
+
+  function getData() {
+    return {
+      first_name: form.first_name.value.trim(),
+      last_name: form.last_name.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      service: form.service.value,
+      message: form.message.value.trim()
+    };
+  }
+
+  function setStatus(msg, ok) {
+    statusEl.textContent = msg;
+    statusEl.style.color = ok ? "#7ee2a8" : "#f2b8b8";
+  }
+
+  // --- Email enquiry via FormSubmit ---
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = getData();
+    if (!d.first_name || !d.email) {
+      setStatus("Please add your name and email address.", false);
+      return;
+    }
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending…";
+    fetch(EMAIL_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: d.first_name + " " + d.last_name,
+        email: d.email,
+        phone: d.phone,
+        service: d.service,
+        message: d.message,
+        _subject: "New enquiry from Sky51 Studio website"
+      })
+    })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function () {
+        setStatus("Thank you! Your enquiry has been sent — we'll be in touch within 24 hours.", true);
+        form.reset();
+      })
+      .catch(function () {
+        setStatus("Sorry, something went wrong. Please try WhatsApp or call us instead.", false);
+      })
+      .finally(function () {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send Enquiry →";
+      });
+  });
+
+  // --- WhatsApp enquiry ---
+  document.getElementById("waBtn").addEventListener("click", function () {
+    var d = getData();
+    var lines = ["Hi Sky51 Studio! I'd like to make an enquiry."];
+    if (d.first_name) lines.push("Name: " + (d.first_name + " " + d.last_name).trim());
+    if (d.service) lines.push("Interested in: " + d.service);
+    if (d.message) lines.push("Details: " + d.message);
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank");
+  });
+})();
+</script>
+</body>
+</html>
